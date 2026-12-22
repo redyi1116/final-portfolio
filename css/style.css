@@ -1,33 +1,63 @@
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap");
 
 :root,
-[data-bs-theme="light"] {
-    --bs-primary: #334155;
-    --bs-primary-rgb: 51, 65, 85;
-    --bs-body-font-family: "Noto Sans TC", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --portfolio-accent: #475569;
-    --portfolio-soft: #f1f5f9;
+html[data-bs-theme="light"] {
+    color-scheme: light;
+    --ink-color: #18181b;
+    --muted-color: #52525b;
+    --surface-bg: #ffffff;
+    --surface-subtle: #f4f4f5;
+    --line-color: #e4e4e7;
+    --navbar-bg: rgba(255, 255, 255, 0.92);
+
+    --bs-body-bg: #ffffff;
+    --bs-body-bg-rgb: 255, 255, 255;
+    --bs-body-color: #18181b;
+    --bs-body-color-rgb: 24, 24, 27;
+    --bs-secondary-color: #52525b;
+    --bs-secondary-color-rgb: 82, 82, 91;
+    --bs-emphasis-color: #18181b;
+    --bs-emphasis-color-rgb: 24, 24, 27;
+    --bs-border-color: #e4e4e7;
+    --bs-border-radius: 4px;
+    --bs-border-radius-sm: 4px;
+    --bs-border-radius-lg: 4px;
 }
 
-[data-bs-theme="dark"] {
-    --bs-primary: #94a3b8;
-    --bs-primary-rgb: 148, 163, 184;
-    --bs-body-bg: #0f172a;
-    --bs-body-color: #e2e8f0;
-    --bs-tertiary-bg: #1e293b;
-    --portfolio-accent: #cbd5e1;
-    --portfolio-soft: #1e293b;
+html[data-bs-theme="dark"] {
+    color-scheme: dark;
+    --ink-color: #f4f4f5;
+    --muted-color: #a1a1aa;
+    --surface-bg: #0c0c0e;
+    --surface-subtle: #18181b;
+    --line-color: #27272a;
+    --navbar-bg: rgba(12, 12, 14, 0.92);
+
+    --bs-body-bg: #0c0c0e;
+    --bs-body-bg-rgb: 12, 12, 14;
+    --bs-body-color: #f4f4f5;
+    --bs-body-color-rgb: 244, 244, 245;
+    --bs-secondary-color: #a1a1aa;
+    --bs-secondary-color-rgb: 161, 161, 170;
+    --bs-emphasis-color: #f4f4f5;
+    --bs-emphasis-color-rgb: 244, 244, 245;
+    --bs-border-color: #27272a;
 }
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 76px;
+    scroll-padding-top: 72px;
 }
 
 body {
     min-width: 0;
     overflow-x: hidden;
+    background-color: var(--surface-bg);
+    color: var(--ink-color);
     font-family: "Noto Sans TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: 0.01em;
+    line-height: 1.7;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 *,
@@ -43,102 +73,187 @@ canvas {
     max-width: 100%;
 }
 
-section {
-    scroll-margin-top: 76px;
+.text-muted {
+    color: var(--muted-color) !important;
 }
 
-.navbar {
-    backdrop-filter: blur(10px);
+.text-body {
+    color: var(--ink-color) !important;
 }
 
+/* 導覽列 */
+.custom-navbar {
+    background-color: var(--navbar-bg);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line-color);
+    --bs-navbar-color: var(--muted-color);
+    --bs-navbar-hover-color: var(--ink-color);
+    --bs-navbar-active-color: var(--ink-color);
+    --bs-navbar-brand-color: var(--ink-color);
+    --bs-navbar-brand-hover-color: var(--ink-color);
+    --bs-navbar-toggler-border-color: var(--line-color);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.navbar-brand {
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    color: var(--ink-color);
+}
+
+.nav-link {
+    font-size: 0.95rem;
+    color: var(--muted-color);
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    color: var(--ink-color);
+}
+
+html[data-bs-theme="dark"] .navbar-toggler-icon {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* 區塊間距與標題 */
+.hero-section {
+    min-height: 78vh;
+    padding: 7rem 0 4.5rem;
+}
+
+.hero-bio {
+    color: var(--muted-color);
+    font-size: 1.1rem;
+    max-width: 48ch;
+}
+
+.section-block {
+    padding: 4.5rem 0;
+    border-top: 1px solid var(--line-color);
+    scroll-margin-top: 72px;
+}
+
+.section-title {
+    font-size: 1.65rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line-color);
+    letter-spacing: 0.02em;
+    color: var(--ink-color);
+}
+
+/* 頭像 */
 .profile-avatar {
-    width: min(320px, 75vw);
+    width: min(260px, 70vw);
     aspect-ratio: 1;
     object-fit: cover;
-    border: 8px solid var(--portfolio-soft);
+    border: 1px solid var(--line-color);
+    padding: 6px;
+    background-color: var(--surface-bg);
 }
 
-.card {
-    border-color: var(--bs-border-color-translucent);
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease,
-        border-color 0.25s ease;
+/* 扁平極簡卡片（無陰影、無彈跳） */
+.flat-card {
+    background-color: var(--surface-bg);
+    color: var(--ink-color);
+    border: 1px solid var(--line-color);
+    border-radius: 4px;
+    box-shadow: none;
+    transition: border-color 0.2s ease, background-color 0.25s ease;
 }
 
-.card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.12) !important;
-    border-color: var(--bs-primary);
+.flat-card:hover {
+    border-color: var(--ink-color);
 }
 
 .card-img-top {
     height: 220px;
     object-fit: cover;
     object-position: center;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    border-bottom: 1px solid var(--line-color);
 }
 
-[data-bs-theme="dark"] .card:hover {
-    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.32) !important;
+.clean-list {
+    padding-left: 1.15rem;
 }
 
-.btn {
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease,
-        background-color 0.2s ease;
+.clean-list li + li {
+    margin-top: 0.45rem;
 }
 
-.btn:hover {
-    transform: translateY(-2px);
-}
-
+/* 按鈕（覆寫 Bootstrap 預設藍） */
 .btn-primary {
-    --bs-btn-bg: #334155;
-    --bs-btn-border-color: #334155;
-    --bs-btn-hover-bg: #1e293b;
-    --bs-btn-hover-border-color: #1e293b;
-    --bs-btn-active-bg: #1e293b;
-    --bs-btn-active-border-color: #1e293b;
+    --bs-btn-color: var(--surface-bg);
+    --bs-btn-bg: var(--ink-color);
+    --bs-btn-border-color: var(--ink-color);
+    --bs-btn-hover-color: var(--surface-bg);
+    --bs-btn-hover-bg: var(--muted-color);
+    --bs-btn-hover-border-color: var(--muted-color);
+    --bs-btn-active-color: var(--surface-bg);
+    --bs-btn-active-bg: var(--ink-color);
+    --bs-btn-active-border-color: var(--ink-color);
 }
 
-/* 已新增：淺色模式 .btn-outline-primary 變數覆寫，與深藍灰主色一致 */
 .btn-outline-primary {
-    --bs-btn-color: #334155;
-    --bs-btn-border-color: #334155;
-    --bs-btn-hover-color: #ffffff;
-    --bs-btn-hover-bg: #334155;
-    --bs-btn-hover-border-color: #334155;
-    --bs-btn-active-color: #ffffff;
-    --bs-btn-active-bg: #334155;
-    --bs-btn-active-border-color: #334155;
+    --bs-btn-color: var(--ink-color);
+    --bs-btn-border-color: var(--line-color);
+    --bs-btn-hover-color: var(--surface-bg);
+    --bs-btn-hover-bg: var(--ink-color);
+    --bs-btn-hover-border-color: var(--ink-color);
+    --bs-btn-active-color: var(--surface-bg);
+    --bs-btn-active-bg: var(--ink-color);
+    --bs-btn-active-border-color: var(--ink-color);
 }
 
-[data-bs-theme="dark"] .btn-primary {
-    --bs-btn-bg: #64748b;
-    --bs-btn-border-color: #64748b;
-    --bs-btn-hover-bg: #94a3b8;
-    --bs-btn-hover-border-color: #94a3b8;
+/* 搜尋欄 */
+.form-control {
+    background-color: var(--surface-bg);
+    color: var(--ink-color);
+    border-color: var(--line-color);
 }
 
-[data-bs-theme="dark"] .btn-outline-primary {
-    --bs-btn-color: #cbd5e1;
-    --bs-btn-border-color: #64748b;
-    --bs-btn-hover-bg: #475569;
-    --bs-btn-hover-border-color: #94a3b8;
+.form-control::placeholder {
+    color: var(--muted-color);
+    opacity: 0.8;
 }
 
+.form-control:focus {
+    background-color: var(--surface-bg);
+    color: var(--ink-color);
+    border-color: var(--ink-color);
+    box-shadow: none;
+}
+
+/* 技能進度條 */
 .progress {
-    height: 14px;
-    background-color: var(--portfolio-soft);
+    height: 6px;
+    background-color: var(--surface-subtle);
+    border-radius: 2px;
 }
 
 .progress-bar {
-    background-color: #475569;
+    background-color: var(--ink-color);
 }
 
-[data-bs-theme="dark"] .progress-bar {
-    background-color: #94a3b8;
+/* 學習心得 */
+.reflection-content {
+    max-width: 72ch;
+}
+
+.reflection-content p {
+    margin-bottom: 1.25rem;
+    line-height: 1.85;
+}
+
+.ai-note {
+    border-top: 1px solid var(--line-color);
+}
+
+/* 頁尾與返回頂部 */
+.custom-footer {
+    border-top: 1px solid var(--line-color);
+    background-color: var(--surface-bg);
 }
 
 .back-to-top {
@@ -146,18 +261,28 @@ section {
     right: 24px;
     bottom: 24px;
     z-index: 1030;
-    width: 48px;
-    height: 48px;
+    width: 42px;
+    height: 42px;
     padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.24);
 }
 
+/* Modal */
 .modal-content {
-    border: 0;
-    box-shadow: 0 1.5rem 3rem rgba(15, 23, 42, 0.22);
+    background-color: var(--surface-bg);
+    color: var(--ink-color);
+    border: 1px solid var(--line-color);
+    border-radius: 4px;
+}
+
+.modal-header {
+    border-bottom-color: var(--line-color);
+}
+
+html[data-bs-theme="dark"] .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
 }
 
 .modal-body img {
@@ -167,9 +292,8 @@ section {
 }
 
 @media (max-width: 375px) {
-    .container {
-        padding-right: 12px;
-        padding-left: 12px;
+    .hero-section {
+        padding: 6rem 0 3.5rem;
     }
 
     .card-img-top {
@@ -177,30 +301,13 @@ section {
     }
 
     .back-to-top {
-        right: 12px;
-        bottom: 12px;
+        right: 14px;
+        bottom: 14px;
     }
 }
 
 @media (min-width: 768px) {
     .card-img-top {
-        height: 240px;
-    }
-}
-
-@media (min-width: 1280px) {
-    .card-img-top {
-        height: 260px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    .card,
-    .btn {
-        transition: none;
+        height: 230px;
     }
 }
