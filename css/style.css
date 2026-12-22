@@ -1,0 +1,206 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap");
+
+:root,
+[data-bs-theme="light"] {
+    --bs-primary: #334155;
+    --bs-primary-rgb: 51, 65, 85;
+    --bs-body-font-family: "Noto Sans TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --portfolio-accent: #475569;
+    --portfolio-soft: #f1f5f9;
+}
+
+[data-bs-theme="dark"] {
+    --bs-primary: #94a3b8;
+    --bs-primary-rgb: 148, 163, 184;
+    --bs-body-bg: #0f172a;
+    --bs-body-color: #e2e8f0;
+    --bs-tertiary-bg: #1e293b;
+    --portfolio-accent: #cbd5e1;
+    --portfolio-soft: #1e293b;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+}
+
+body {
+    min-width: 0;
+    overflow-x: hidden;
+    font-family: "Noto Sans TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+img,
+video,
+audio,
+canvas {
+    max-width: 100%;
+}
+
+section {
+    scroll-margin-top: 76px;
+}
+
+.navbar {
+    backdrop-filter: blur(10px);
+}
+
+.profile-avatar {
+    width: min(320px, 75vw);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 8px solid var(--portfolio-soft);
+}
+
+.card {
+    border-color: var(--bs-border-color-translucent);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.12) !important;
+    border-color: var(--bs-primary);
+}
+
+.card-img-top {
+    height: 220px;
+    object-fit: cover;
+    object-position: center;
+}
+
+[data-bs-theme="dark"] .card:hover {
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.32) !important;
+}
+
+.btn {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    --bs-btn-bg: #334155;
+    --bs-btn-border-color: #334155;
+    --bs-btn-hover-bg: #1e293b;
+    --bs-btn-hover-border-color: #1e293b;
+    --bs-btn-active-bg: #1e293b;
+    --bs-btn-active-border-color: #1e293b;
+}
+
+/* 已新增：淺色模式 .btn-outline-primary 變數覆寫，與深藍灰主色一致 */
+.btn-outline-primary {
+    --bs-btn-color: #334155;
+    --bs-btn-border-color: #334155;
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #334155;
+    --bs-btn-hover-border-color: #334155;
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #334155;
+    --bs-btn-active-border-color: #334155;
+}
+
+[data-bs-theme="dark"] .btn-primary {
+    --bs-btn-bg: #64748b;
+    --bs-btn-border-color: #64748b;
+    --bs-btn-hover-bg: #94a3b8;
+    --bs-btn-hover-border-color: #94a3b8;
+}
+
+[data-bs-theme="dark"] .btn-outline-primary {
+    --bs-btn-color: #cbd5e1;
+    --bs-btn-border-color: #64748b;
+    --bs-btn-hover-bg: #475569;
+    --bs-btn-hover-border-color: #94a3b8;
+}
+
+.progress {
+    height: 14px;
+    background-color: var(--portfolio-soft);
+}
+
+.progress-bar {
+    background-color: #475569;
+}
+
+[data-bs-theme="dark"] .progress-bar {
+    background-color: #94a3b8;
+}
+
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1030;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.24);
+}
+
+.modal-content {
+    border: 0;
+    box-shadow: 0 1.5rem 3rem rgba(15, 23, 42, 0.22);
+}
+
+.modal-body img {
+    max-height: 480px;
+    width: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 375px) {
+    .container {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .card-img-top {
+        height: 190px;
+    }
+
+    .back-to-top {
+        right: 12px;
+        bottom: 12px;
+    }
+}
+
+@media (min-width: 768px) {
+    .card-img-top {
+        height: 240px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .card-img-top {
+        height: 260px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .card,
+    .btn {
+        transition: none;
+    }
+}
