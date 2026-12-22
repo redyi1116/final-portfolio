@@ -3,8 +3,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const themeToggle = document.getElementById("themeToggle");
     const themeIcon = themeToggle?.querySelector("i");
 
-    const savedTheme = localStorage.getItem("portfolio-theme");
-    let currentTheme = savedTheme || "light";
+    const getSavedTheme = () => {
+        try {
+            return localStorage.getItem("portfolio-theme");
+        } catch (e) {
+            return null;
+        }
+    };
+
+    const saveTheme = (theme) => {
+        try {
+            localStorage.setItem("portfolio-theme", theme);
+        } catch (e) {
+            // 忽略無痕模式或本機檔案無法寫入 localStorage 的錯誤
+        }
+    };
+
+    let currentTheme = getSavedTheme() === "dark" ? "dark" : "light";
 
     const applyTheme = (theme) => {
         root.setAttribute("data-bs-theme", theme);
@@ -25,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
     themeToggle?.addEventListener("click", () => {
         currentTheme = currentTheme === "dark" ? "light" : "dark";
         applyTheme(currentTheme);
-        localStorage.setItem("portfolio-theme", currentTheme);
+        saveTheme(currentTheme);
     });
 
     const filterButtons = document.querySelectorAll("[data-filter]");
