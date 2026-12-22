@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-Hant" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="林宖逸的個人作品集網站">
+    <title>林宖逸06｜個人作品集</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top bg-body-tertiary shadow-sm" aria-label="主要導覽列">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home">林宖逸</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mainNavbar" aria-controls="mainNavbar"
+                    aria-expanded="false" aria-label="切換導覽列">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#home">首頁</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">關於與學經歷</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portfolio">作品集</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">技能</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reflection">學習心得</a></li>
+                </ul>
+                <button id="themeToggle" class="btn btn-outline-secondary ms-lg-3 mt-2 mt-lg-0"
+                        type="button" aria-label="切換深色或淺色模式">
+                    <i class="bi bi-moon-stars-fill"></i>
+                    <span class="ms-1 d-lg-none">深色／淺色模式</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="py-5 min-vh-100 d-flex align-items-center">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-7">
+                        <p class="text-primary fw-semibold mb-2">你好，我是</p>
+                        <h1 class="display-3 fw-bold mb-3">林宖逸</h1>
+                        <p class="lead mb-4">
+                            就讀國北教大資科系，熱愛程式開發、AI 創作與排球。
+                            我享受用程式設計與科技工具，把創意變成有聲有影的作品。
+                        </p>
+                        <a class="btn btn-dark btn-lg" href="https://github.com/redyi1116" target="_blank" rel="noopener noreferrer">
+                            <i class="bi bi-github me-2"></i>前往 GitHub
+                        </a>
+                    </div>
+                    <div class="col-lg-5 text-center">
+                        <img src="images/avatar.jpg" alt="林宖逸的個人頭像"
+                             class="img-fluid rounded-circle shadow profile-avatar">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-5 bg-body-tertiary">
+            <div class="container">
+                <h2 class="fw-bold text-center mb-5">關於與學經歷</h2>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <h3 class="h4 card-title"><i class="bi bi-heart-fill text-danger me-2"></i>興趣與未來方向</h3>
+                                <p class="card-text">排球攻擊手、規律重訓，持續鍛鍊體能與團隊合作能力。</p>
+                                <span class="badge text-bg-primary">排球攻擊手</span>
+                                <span class="badge text-bg-primary">重訓</span>
+                                <span class="badge text-bg-primary">目標資工所</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <h3 class="h4 card-title"><i class="bi bi-mortarboard-fill text-primary me-2"></i>教育背景</h3>
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-3">
+                                        <strong>國立臺北教育大學</strong><br>
+                                        資訊科學系資二甲
+                                    </li>
+                                    <li><strong>臺中一中</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <h3 class="h4 card-title"><i class="bi bi-award-fill text-warning me-2"></i>經歷</h3>
+                                <ul class="mb-0">
+                                    <li>2026 中一中女中全球制服日總召</li>
+                                    <li>資訊科學系系服設計與微電影製作</li>
+                                    <li>C++ 鏈結串列專案開發</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="py-5">
+            <div class="container">
+                <h2 class="fw-bold text-center mb-4">作品集</h2>
+
+                <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+                    <div id="portfolioFilters" class="btn-group flex-wrap" role="group" aria-label="作品分類篩選">
+                        <button type="button" class="btn btn-outline-primary active" data-filter="all">全部</button>
+                        <button type="button" class="btn btn-outline-primary" data-filter="ai-image">AI 圖像</button>
+                        <button type="button" class="btn btn-outline-primary" data-filter="ai-music">AI 音樂</button>
+                        <button type="button" class="btn btn-outline-primary" data-filter="project">專案整合</button>
+                    </div>
+                    <div class="input-group" style="max-width: 340px;">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input id="portfolioSearch" class="form-control" type="search"
+                               placeholder="輸入關鍵字搜尋作品" aria-label="搜尋作品">
+                    </div>
+                </div>
+
+                <div id="portfolioGrid" class="row g-4">
+                    <div class="col-12 col-md-6 col-lg-4 portfolio-item"
+                         data-category="ai-image" data-search="09/22 我的礁島想像 gemini nano banana">
+                        <div class="card h-100 shadow-sm">
+                            <img src="images/work-island.jpg" class="card-img-top" alt="我的礁島想像作品圖片">
+                            <div class="card-body d-flex flex-column">
+                                <span class="text-primary small mb-2">AI 圖像｜09/22</span>
+                                <h3 class="h5 card-title">《我的礁島想像》</h3>
+                                <p class="card-text text-secondary">使用 Gemini Nano Banana 展現個人對礁島世界的想像。</p>
+                                <button class="btn btn-primary mt-auto" data-bs-toggle="modal" data-bs-target="#modalIsland">
+                                    查看詳情
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4 portfolio-item"
+                         data-category="ai-image" data-search="09/29 ai 商品 廣告文案">
+                        <div class="card h-100 shadow-sm">
+                            <img src="images/work-ad.jpg" class="card-img-top" alt="AI 商品廣告作品圖片">
+                            <div class="card-body d-flex flex-column">
+                                <span class="text-primary small mb-2">AI 圖像與文案｜09/29</span>
+                                <h3 class="h5 card-title">從 AI 商品到廣告文案</h3>
+                                <p class="card-text text-secondary">結合商品視覺生成與具說服力的廣告文案。</p>
+                                <button class="btn btn-primary mt-auto" data-bs-toggle="modal" data-bs-target="#modalAd">
+                                    查看詳情
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4 portfolio-item"
+                         data-category="ai-music" data-search="10/06 google lyria 3.5 生成式音樂">
+                        <div class="card h-100 shadow-sm">
+                            <img src="images/work-lyria.jpg" class="card-img-top" alt="Google Lyria 作品封面">
+                            <div class="card-body d-flex flex-column">
+                                <span class="text-primary small mb-2">AI 音樂｜10/06</span>
+                                <h3 class="h5 card-title">Google Lyria 3.5 生成式音樂</h3>
+                                <audio class="w-100 mt-2 mb-3" controls preload="metadata">
+                                    <source src="media/lyria.mp3" type="audio/mpeg">
+                                </audio>
+                                <button class="btn btn-primary mt-auto" data-bs-toggle="modal" data-bs-target="#modalLyria">
+                                    查看詳情
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4 portfolio-item"
+                         data-category="ai-music" data-search="10/13 suno ai 音樂創作">
+                        <div class="card h-100 shadow-sm">
+                            <img src="images/work-suno.jpg" class="card-img-top" alt="Suno AI 音樂作品封面">
+                            <div class="card-body d-flex flex-column">
+                                <span class="text-primary small mb-2">AI 音樂｜10/13</span>
+                                <h3 class="h5 card-title">Suno AI，獨一無二的音樂創作</h3>
+                                <audio class="w-100 mt-2 mb-3" controls preload="metadata">
+                                    <source src="media/suno.mp3" type="audio/mpeg">
+                                </audio>
+                                <button class="btn btn-primary mt-auto" data-bs-toggle="modal" data-bs-target="#modalSuno">
+                                    查看詳情
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4 portfolio-item"
+                         data-category="project" data-search="期中完整作品 專案整合 網頁">
+                        <div class="card h-100 shadow-sm">
+                            <img src="images/work-midterm.jpg" class="card-img-top" alt="期中完整作品圖片">
+                            <div class="card-body d-flex flex-column">
+                                <span class="text-primary small mb-2">專案整合｜期中作品</span>
+                                <h3 class="h5 card-title">期中完整作品</h3>
+                                <p class="card-text text-secondary">整合網頁設計、AI 圖像、文案與數位內容製作。</p>
+                                <button class="btn btn-primary mt-auto" data-bs-toggle="modal" data-bs-target="#modalMidterm">
+                                    查看詳情
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="noResults" class="text-center text-secondary d-none mt-4">找不到符合條件的作品。</p>
+            </div>
+        </section>
+
+        <section id="skills" class="py-5 bg-body-tertiary">
+            <div class="container">
+                <h2 class="fw-bold text-center mb-5">技能展示</h2>
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between"><span>HTML / CSS / Bootstrap</span><span>85%</span></div>
+                            <div class="progress" role="progressbar" aria-label="HTML CSS Bootstrap" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar" style="width:85%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between"><span>C++</span><span>80%</span></div>
+                            <div class="progress" role="progressbar" aria-label="C++" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar bg-success" style="width:80%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between"><span>Python</span><span>75%</span></div>
+                            <div class="progress" role="progressbar" aria-label="Python" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar bg-info" style="width:75%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between"><span>Java</span><span>70%</span></div>
+                            <div class="progress" role="progressbar" aria-label="Java" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar bg-warning" style="width:70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between"><span>AI 音樂生成</span><span>82%</span></div>
+                            <div class="progress" role="progressbar" aria-label="AI 音樂生成" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar bg-danger" style="width:82%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between"><span>AI 圖像與文案</span><span>88%</span></div>
+                            <div class="progress" role="progressbar" aria-label="AI 圖像與文案" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar" style="width:88%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between"><span>Rhino 8</span><span>72%</span></div>
+                            <div class="progress" role="progressbar" aria-label="Rhino 8" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar bg-secondary" style="width:72%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reflection" class="py-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-9">
+                        <h2 class="fw-bold text-center mb-4">學習心得</h2>
+                        <article class="card border-0 shadow-sm">
+                            <div class="card-body p-4 p-md-5">
+                                <p>
+                                    在這次作品集製作與 AI 副學程的學習過程中，我最大的收穫是理解到創作不能只依賴工具，
+                                    更需要清楚的需求、觀察力與持續修正的能力。透過 Gemini、Lyria、Suno 等工具，我學會了如何
+                                    描述視覺與聲音概念、拆解提示詞並比較不同生成結果。最讓我滿意的是《期中完整作品》，
+                                    因為它整合了網頁設計、圖像生成、廣告文案、音樂與個人風格，讓零散的練習成為完整作品。
+                                </p>
+                                <p>
+                                    製作中最大的困難是圖片構圖不穩定、音樂主題無法準確呈現，以及網頁在手機與電腦裝置上
+                                    的版面差異。為了解決問題，我反覆調整提示詞，儲存並比較每一次的結果；也使用 Bootstrap
+                                    Grid System、響應式樣式與音訊控制來改善呈現效果。
+                                </p>
+                                <p class="mb-0">
+                                    未來，我希望持續精進程式開發與 AI 應用能力，並以資工所為目標深耕演算法、軟體工程或人工智慧領域。
+                                </p>
+
+                                <hr class="my-4">
+                                <h3 class="h5"><i class="bi bi-stars text-primary me-2"></i>AI 工具使用說明</h3>
+                                <p class="mb-0">
+                                    本作品集曾使用 AI 協助構思版面、改善文案、生成圖片與音樂素材，以及調整程式邏輯。
+                                    所有產出皆經人工確認、修改與測試，並依據個人創作需求進行篩選與整合，不代表 AI
+                                    可以取代原創規劃與專業判斷。
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-4 bg-dark text-light">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 林宖逸. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="btn btn-primary rounded-circle back-to-top d-none"
+            type="button" aria-label="返回頁首">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- 作品 Modal -->
+    <div class="modal fade" id="modalIsland" tabindex="-1" aria-labelledby="modalIslandTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="modalIslandTitle">09/22《我的礁島想像》</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="images/work-island.jpg" class="img-fluid rounded mb-3" alt="礁島作品詳細圖片">
+                    <p>使用 Gemini Nano Banana 生成具有個人風格的礁島場景，練習提示詞設計、光影描述與構圖控制。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalAd" tabindex="-1" aria-labelledby="modalAdTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="modalAdTitle">09/29 從 AI 商品到廣告文案</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="images/work-ad.jpg" class="img-fluid rounded mb-3" alt="AI 商品廣告詳細圖片">
+                    <p>從商品概念與視覺風格出發，使用 AI 生成商品畫面，再撬寫符合目標族群的廣告文案。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalLyria" tabindex="-1" aria-labelledby="modalLyriaTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="modalLyriaTitle">10/06 Google Lyria 3.5 生成式音樂</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="images/work-lyria.jpg" class="img-fluid rounded mb-3" alt="Lyria 作品詳細封面">
+                    <p>以 Google Lyria 3.5 練習音樂氛圍、曲風與情緒描述，並選擇最符合創作主題的成品。</p>
+                    <audio class="w-100" controls preload="metadata">
+                        <source src="media/lyria.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalSuno" tabindex="-1" aria-labelledby="modalSunoTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="modalSunoTitle">10/13 Suno AI，獨一無二的音樂創作</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="images/work-suno.jpg" class="img-fluid rounded mb-3" alt="Suno AI 作品詳細封面">
+                    <p>透過 Suno AI 探索歌曲架構、演唱風格與 AI 作曲流程，創作具有獨特識別度的作品。</p>
+                    <audio class="w-100" controls preload="metadata">
+                        <source src="media/suno.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalMidterm" tabindex="-1" aria-labelledby="modalMidtermTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="modalMidtermTitle">期中完整作品</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="images/work-midterm.jpg" class="img-fluid rounded mb-3" alt="期中完整作品詳細圖片">
+                    <p>這項作品整合網頁設計、AI 圖像、廣告文案與生成式音樂等成果，呈現完整的數位創作流程。</p>
+                    <a href="#" class="btn btn-outline-primary" target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-box-arrow-up-right me-1"></i>開啟外部作品
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
